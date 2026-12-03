@@ -20,6 +20,7 @@ public class StuQu {
 	void peek() {
 		if(q1.isEmpty()) {
 			System.out.println("There is no elements");
+			return;
 		}
 		System.out.println(q1.peek());
 	}
