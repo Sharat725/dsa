@@ -121,10 +121,10 @@ class SLL {
 	
 	//find the middle element
 	void middle() {
-		Node slow=head,fast=head;
+		Node slow=head,fast=head;  //fast=head(2nd even middle element)  fast=head.next(1st even middle element)
 		while(fast!=null && fast.next != null) {
 			slow=slow.next;
-			fast=fast.next.next;
+			fast=fast.next.next; 
 		}
 		System.out.println("The middle value is "+slow.data);
 	}
