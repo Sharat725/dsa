@@ -119,6 +119,29 @@ class SLL {
 		size--;
 	}
 	
+	//find the middle element
+	void middle() {
+		Node slow=head,fast=head;
+		while(fast!=null && fast.next != null) {
+			slow=slow.next;
+			fast=fast.next.next;
+		}
+		System.out.println("The middle value is "+slow.data);
+	}
+	
+	// reverse the linked list
+	void reverse() {
+		Node prev=null,next=null,cur=head;
+		tail=head;
+		while(cur!=null) {
+			next=cur.next;
+			cur.next=prev;
+			prev=cur;
+			cur=next;
+		}
+		head=prev;
+		traversal();
+	}
 	//Traversal
 	void traversal() {
 		if(head==null) {
@@ -142,15 +165,17 @@ public class SingleLinkedList{
 		SLL s1=new SLL();
 		s1.create(20);
 		s1.insert(0, 10);
-		s1.create(70);
+//		s1.create(70);
 		s1.insert(3, 40);
 		s1.insert(2, 30);
 //		s1.delete(0);
 //		s1.delete(3);
-		s1.delete(2);
-		s1.traversal();
-		System.out.println();
-		s1.search(40);
+//		s1.delete(2);
+//		s1.traversal();
+//		System.out.println();
+//		s1.search(40);
+		s1.middle();
+		s1.reverse();
 		
 	}
 }
