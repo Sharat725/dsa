@@ -69,6 +69,81 @@ class DLL{
 		}
 		System.out.println("tail");
 	}
+	
+	//search by value
+	void search(int v) {
+		if(head==null) {
+			System.out.println("There are no elements");
+			return;
+		}
+		Node2 temp=head;
+		int i=0;
+		while(temp!=null) {
+			if(temp.data==v) {
+				System.out.println("The value present in "+i+" loc");
+				return;
+			}
+			temp=temp.next;
+			i++;
+		}
+		System.out.println("The value not found");
+	}
+	
+	//reverse traversal
+	void reverse() {
+		if(tail==null) {
+			System.out.println("There are no values");
+			return;
+		}
+		Node2 t=tail;
+		System.out.print("tail -> <-");
+		while(t!=null) {
+			System.out.print(t.data+"-> <-");
+			t=t.prev;
+		}
+		System.out.println("head");
+	}
+	
+	//deletion
+	void delete(int loc) {
+		if(head==null) {
+			System.out.println("There are no values");
+			return;
+		}
+		
+		//if only one node
+		if(head==tail) {
+			tail=head=null;
+			size=0;
+			return;
+		}
+		
+		//delete at first
+		if(loc==0) {
+			head=head.next;
+			head.prev=null;
+			size--;
+			return;
+		}
+		
+		//delete at last
+		if(loc==size-1) {
+			tail=tail.prev;
+			tail.next=null;
+			size--;
+			return;
+		}
+		
+		//delete at specific loc
+		Node2 t=head;
+		
+		for(int i=0;i<loc;i++) {
+			t=t.next;
+		}
+		t.prev.next=t.next;
+		t.next.prev=t.prev;
+		size--;
+	}
 }
 public class DoublyLinkedList {
 	public static void main(String[] args) {
@@ -77,6 +152,13 @@ public class DoublyLinkedList {
 		d1.insert(0, 10);
 		d1.insert(2, 40);
 		d1.insert(2, 30);
+		d1.traverse();
+		d1.search(40);
+		d1.reverse();
+//		d1.delete(0);
+//		d1.delete(3);
+		d1.delete(2);
+		
 		d1.traverse();
 	}
 }
