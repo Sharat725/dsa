@@ -1,5 +1,8 @@
 package tree;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 class Node{
 	int data;
 	Node left,right;
@@ -38,6 +41,25 @@ class BT{
 		postOrder(root.right);
 		System.out.print(root.data+" ");
 	}
+	
+	public void levelOrder(Node root) {
+		if(root == null) {
+			return;
+		}
+		
+		Queue<Node> q=new LinkedList<Node>();
+		q.add(root);
+		while(!q.isEmpty()) {
+			Node current=q.poll();
+			System.out.print(current.data+" ");
+			if(current.left != null) {
+				q.add(current.left);
+			}
+			if(current.right != null) {
+				q.add(current.right);
+			}
+		}
+	}
 }
 public class BinaryTree {
 	public static void main(String[] args) {
@@ -56,6 +78,8 @@ public class BinaryTree {
 		b.inOrder(r);
 		System.out.println("\n PostOrder");
 		b.postOrder(r);
+		System.out.println("\n LevelOrder");
+		b.levelOrder(r);
 		
 	}
 
