@@ -60,6 +60,20 @@ class BT{
 			}
 		}
 	}
+	
+	//Search
+	boolean search(Node root, int data) {
+		if(root == null) {
+			return false;
+		}
+		if(root.data==data) {
+			return true;
+		}
+		if(search(root.left,data)) {
+			return true;
+		}
+		return search(root.right,data);
+	}
 }
 public class BinaryTree {
 	public static void main(String[] args) {
@@ -80,6 +94,13 @@ public class BinaryTree {
 		b.postOrder(r);
 		System.out.println("\n LevelOrder");
 		b.levelOrder(r);
+		
+		System.out.println();
+		if(b.search(r, 4)){
+			System.out.println("The value found");
+		}else {
+			System.out.println("Not found");
+		}
 		
 	}
 
