@@ -2,12 +2,16 @@ package graph;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
+import java.util.Stack;
 
 //Node creation
 class Graph_node{
 	int index;
 	char data;
+	boolean visited;
 	Graph_node(int index, char data) {
 		this.index=index;
 		this.data=data;
@@ -16,7 +20,7 @@ class Graph_node{
 
 //Building the relation b/w the nodes
 class Graph{
-	List<Graph_node> list = new ArrayList<Graph_node>();
+	List<Graph_node> list;// = new ArrayList<Graph_node>();
 	int[][] a;
 	
 	//initialization
@@ -56,6 +60,50 @@ class Graph{
 		}
 		return neighbours;
 	}
+	
+	//BFS
+	void bfs(Graph_node node) {
+		// to make all the nodes uninitialised, where we can reuse the bfs
+		for(Graph_node x:list) {
+			x.visited=false;
+		}
+		Queue<Graph_node> q=new LinkedList<Graph_node>();
+		node.visited=true;
+		q.add(node);
+		while(!q.isEmpty()) {
+			Graph_node current = q.poll();
+			System.out.print(current.data+" ");
+			List<Graph_node> neighbours = getneighbours(current);
+			for(Graph_node nodes:neighbours) {
+				if(!nodes.visited) {
+					nodes.visited=true;
+					q.add(nodes);
+				}
+			}
+		}
+	}
+	
+	//DFS
+	void dfs(Graph_node node) {
+			// to make all the nodes uninitialised, where we can reuse the dfs
+			for(Graph_node x:list) {
+				x.visited=false;
+			}
+			Stack<Graph_node> s=new Stack<Graph_node>();
+			node.visited=true;
+			s.push(node);
+			while(!s.isEmpty()) {
+				Graph_node current = s.pop();
+				System.out.print(current.data+" ");
+				List<Graph_node> neighbours = getneighbours(current);
+				for(Graph_node nodes:neighbours) {
+					if(!nodes.visited) {
+						nodes.visited=true;
+						s.push(nodes);
+					}
+				}
+			}
+		}
 }
 public class MatrixGraph {
 	public static void main(String[] args) {
@@ -87,5 +135,15 @@ public class MatrixGraph {
 		for(Graph_node x:ne) {
 			System.out.print(x.data+" ");
 		}
+		
+		System.out.println("\n=====BFS=====");
+		g.bfs(list.get(0));
+		System.out.println("\n=====BFS=====");
+		g.bfs(list.get(4));
+		
+		System.out.println("\n=====DFS=====");
+		g.dfs(list.get(0));
+		System.out.println("\n=====DFS=====");
+		g.dfs(list.get(4));
 	}
 }
